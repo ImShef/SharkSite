@@ -1,0 +1,734 @@
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Интро видео */
+.intro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.skip-intro {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    z-index: 10001;
+    font-weight: bold;
+}
+
+.skip-intro:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.skip-intro:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: black;
+}
+
+/* Контролы музыки */
+.music-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10001;
+}
+
+.main-music-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 12px;
+    border-radius: 20px;
+    color: white;
+}
+
+.mute-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.mute-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.music-label {
+    font-size: 14px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Фон моря с анимированными волнами */
+.sea-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #1e90ff, #0077be);
+    z-index: -2;
+    transition: all 1s ease;
+    overflow: hidden;
+}
+
+.waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%230077be'/%3E%3Cpath d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z' opacity='.5' fill='%231e90ff'/%3E%3Cpath d='M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z' fill='%231e90ff'/%3E%3C/svg%3E");
+    background-size: 1200px 100px;
+    animation: wave 10s linear infinite;
+}
+
+.waves:nth-child(1) {
+    animation-delay: 0s;
+    opacity: 0.7;
+}
+
+.waves:nth-child(2) {
+    animation-delay: -5s;
+    opacity: 0.5;
+    bottom: 10px;
+}
+
+.waves:nth-child(3) {
+    animation-delay: -2s;
+    opacity: 0.3;
+    bottom: 15px;
+}
+
+@keyframes wave {
+    0% {
+        background-position-x: 0;
+    }
+    100% {
+        background-position-x: 1200px;
+    }
+}
+
+/* Фон пляжа */
+.beach-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.beach-background.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sand {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #f4a460, #deb887);
+}
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 50px #ffa500;
+    animation: sunPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 50px #ffa500;
+    }
+    to {
+        transform: scale(1.1);
+        box-shadow: 0 0 70px #ff8c00;
+    }
+}
+
+/* Эффект опасности для моря */
+.sea-background.danger {
+    background: linear-gradient(to bottom, #8b0000, #b22222);
+    animation: dangerPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes dangerPulse {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.2);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+}
+
+/* Стили для круговых изображений */
+.circle-image {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: all 0.5s ease;
+}
+
+/* Эффект покраснения человека */
+.person-image.red {
+    filter: hue-rotate(0deg) saturate(5) brightness(0.8);
+    border-color: #ff0000;
+    box-shadow: 0 0 25px #ff0000;
+    animation: bloodPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bloodPulse {
+    from {
+        filter: hue-rotate(0deg) saturate(5) brightness(0.8);
+    }
+    to {
+        filter: hue-rotate(0deg) saturate(7) brightness(1);
+    }
+}
+
+/* Контейнеры для персонажей */
+.person-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    transition: opacity 0.5s ease;
+}
+
+.shark-dialogue {
+    margin-bottom: 30px;
+}
+
+/* Контейнер для подозревающего */
+.suspect-container {
+    position: fixed;
+    top: 50%;
+    right: 50px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.suspect-image {
+    width: 150px;
+    height: 150px;
+    border: 3px solid #4a90e2;
+    box-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+    animation: suspectPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes suspectPulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+    }
+    to {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(74, 144, 226, 0.8);
+    }
+}
+
+.suspect.speech {
+    background-color: rgba(255, 255, 255, 0.95);
+    max-width: 250px;
+    text-align: center;
+}
+
+.suspect.speech::before {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+}
+
+/* Стили для речевых блоков */
+.speech {
+    position: relative;
+    display: inline-block;
+    padding: 12px 18px;
+    margin: 10px 0;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.speech::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #ffeb3b, #ffc107);
+    border-radius: 20px;
+}
+
+/* Анимации текста */
+.person {
+    color: #2c3e50;
+    font-size: 20px;
+    animation: 
+        wobble 5s linear infinite,
+        text-color-change 0s ease 5s forwards;
+}
+
+.shark {
+    color: #c0392b;
+    animation: text-color-change 0s ease 5s forwards;
+}
+
+.shark2 {
+    color: #c0392b;
+    animation: text-color-change 0s ease 11s forwards;
+}
+
+.suspect {
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+@keyframes text-color-change {
+    to { color: #e74c3c; }
+}
+
+@keyframes wobble {
+    from { transform: rotate(5deg); }
+    to { transform: rotate(-2deg); }
+}
+
+/* Анимации изображений - изначально выключены */
+.image-container {
+    /* Анимация будет включаться через JS */
+}
+
+.shark1-image.swimming,
+.shark2-image.swimming {
+    animation: swim-away 10s ease-in-out forwards;
+}
+
+@keyframes swim-away {
+    0% { 
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(50vw) translateY(-20px);
+        opacity: 0.8;
+    }
+    100% { 
+        transform: translateX(100vw) translateY(-40px);
+        opacity: 0;
+    }
+}
+
+/* Бегущая строка новостей */
+.news-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to right, #c62828, #b71c1c);
+    color: white;
+    padding: 12px 0;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    border-top: 2px solid #ffd54f;
+    font-weight: 600;
+}
+
+.ticker-content {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+}
+
+.breaking-news {
+    background: #ffd54f;
+    color: #b71c1c;
+    padding: 5px 15px;
+    font-weight: bold;
+    margin-right: 20px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.news-item {
+    font-size: 16px;
+    margin-right: 50px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Утилиты */
+.paused {
+    animation-play-state: paused;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Размеры изображений */
+.person-image {
+    width: 150px;
+    height: 150px;
+}
+
+/* Титры */
+.credits {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #000, #001122, #000);
+    color: white;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease, visibility 2s ease;
+}
+
+.credits.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.credits-content {
+    text-align: center;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 2s ease, opacity 2s ease;
+}
+
+.credits.active .credits-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.credits h1 {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    font-weight: 700;
+}
+
+.credits-list p {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    opacity: 0;
+    animation: fadeInText 1s ease forwards;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.credits-list p:nth-child(1) { animation-delay: 1s; }
+.credits-list p:nth-child(2) { animation-delay: 2s; }
+.credits-list p:nth-child(3) { animation-delay: 3s; }
+.credits-list p:nth-child(4) { animation-delay: 4s; }
+.credits-list p:nth-child(5) { animation-delay: 5s; }
+
+.credits-buttons {
+    margin-top: 2rem;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInText 1s ease 6s forwards;
+}
+
+.restart-button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #8b0000;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.pay-button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pay-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+}
+
+.payment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.payment-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.payment-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    color: #333;
+}
+
+.payment-content h2 {
+    margin-bottom: 1rem;
+    color: #2e7d32;
+}
+
+.payment-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.payment-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.confirm-pay {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-pay {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .person-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .speech {
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+    
+    .person-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .suspect-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        margin: 20px auto;
+    }
+    
+    .suspect-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .waves {
+        height: 60px;
+    }
+    
+    .sun {
+        width: 50px;
+        height: 50px;
+        top: 30px;
+        right: 30px;
+    }
+    
+    .credits h1 {
+        font-size: 2.5rem;
+    }
+    
+    .credits-list p {
+        font-size: 1.2rem;
+    }
+    
+    .news-ticker {
+        padding: 8px 0;
+    }
+    
+    .breaking-news {
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+    
+    .news-item {
+        font-size: 14px;
+    }
+    
+    .credits-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .main-music-controls {
+        top: 10px;
+        right: 10px;
+        padding: 6px 10px;
+    }
+    
+    .music-controls {
+        bottom: 10px;
+        left: 10px;
+    }
+    
+    @keyframes ticker {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: translateX(-200%);
+        }
+    }
+}

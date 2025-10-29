@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диалог с акулой</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Аудио элементы -->
+    <audio id="introMusic" loop>
+        <source src="music/intro-music.mp3" type="audio/mp3">
+        Ваш браузер не поддерживает аудио.
+    </audio>
+    
+    <audio id="mainMusic" loop>
+        <source src="music/main-music.mp3" type="audio/mp3">
+        Ваш браузер не поддерживает аудио.
+    </audio>
+
+    <!-- Интро видео -->
+    <div id="intro" class="intro">
+        <video id="introVideo" class="intro-video" autoplay muted>
+            <source src="video/intro.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+        <button id="skipIntro" class="skip-intro" disabled>Пропустить интро через <span id="countdown">5</span>с</button>
+        <!-- <div class="music-controls">
+            <button id="muteIntro" class="mute-button">🔊</button>
+            <span class="music-label">Музыка интро</span>
+        </div> -->
+    </div>
+
+    <!-- Фон моря -->
+    <div class="sea-background">
+        <div class="waves"></div>
+        <div class="waves"></div>
+        <div class="waves"></div>
+    </div>
+    
+    <!-- Фон пляжа -->
+    <div class="beach-background">
+        <div class="sand"></div>
+        <div class="sun"></div>
+    </div>
+    
+    <main class="container" id="mainContent">
+        <!-- <div class="main-music-controls">
+            <button id="muteMain" class="mute-button">🔊</button>
+            <span class="music-label">Фоновая музыка</span>
+        </div>
+         -->
+        <div class="person-container">
+            <img class="person-image circle-image" src="image/man.jpg" alt="Человек">
+            <p class="person speech">Человек: ААААААА это АКУЛА!!!</p>
+        </div>
+        
+        <div class="shark-dialogue">
+            <h2 class="shark speech">Акула: Я тебя щас ам ам ам!!!</h2>
+            <div class="image-container shark1-image">
+                <img class="circle-image" src="image/imgShark.jpg" alt="Первая акула" width="300">
+            </div>
+        </div>
+
+        <div class="shark-dialogue">
+            <h3 class="shark2 speech"></h3>
+            <div class="image-container shark2-image">
+                <img id="secondShark" class="circle-image" src="image/imgShark2.jpg" alt="Вторая акула" width="300">
+            </div>
+        </div>
+
+        <!-- Подозревающий человек -->
+        <div class="suspect-container">
+            <div class="suspect-image-container">
+                <img id="suspectImage" class="circle-image suspect-image" src="image/suspect.jpg" alt="Подозревающий" width="200">
+            </div>
+            <p class="suspect speech"></p>
+        </div>
+    </main>
+
+    <!-- Бегущая строка новостей -->
+    <div class="news-ticker">
+        <div class="ticker-content">
+            <span class="breaking-news">КОЛЛЕДЖ:</span>
+            <span class="news-item">Колледж, сколько знаний он приносит 
+                                    Сколько мыслей мне доносит
+                                    Дмитрий как директор классный
+                                    Преподов собрал прекрасных 
+                                    Знания   они дают
+                                    Капли мудрости несут 
+                                    Чтобы всех нас  в нём обучить 
+                                    И  то рвения набить,
+                                    Чтоб обучаться было проще 
+                                    Чтоб познавать хотелось больше 
+                                    Чтобы профи все мы стали 
+                                    И от этого страданий горький опыт получить 
+                                    Через трудности пройти.
+                                    И в конце приобрести все богатства в виде знаний 
+                                    И огромных всех познаний 
+                                    Пусть нам колледж придаёт 
+                                    Новых сил на каждый год.
+                                    Тяжело то обучение но легко 
+                                    Потом мгновение чуть мы опытнее стали 
+                                    И от этого познанья 
+                                    Все те трудности природы 
+                                    Уничтожитм силой воли 
+                                    И познанием получим в бою
+            </span>
+            <span class="news-item">Колледж, сколько знаний он приносит 
+                                    Сколько мыслей мне доносит
+                                    Дмитрий как директор классный
+                                    Преподов собрал прекрасных 
+                                    Знания   они дают
+                                    Капли мудрости несут 
+                                    Чтобы всех нас  в нём обучить 
+                                    И  то рвения набить,
+                                    Чтоб обучаться было проще 
+                                    Чтоб познавать хотелось больше 
+                                    Чтобы профи все мы стали 
+                                    И от этого страданий горький опыт получить 
+                                    Через трудности пройти.
+                                    И в конце приобрести все богатства в виде знаний 
+                                    И огромных всех познаний 
+                                    Пусть нам колледж придаёт 
+                                    Новых сил на каждый год.
+                                    Тяжело то обучение но легко 
+                                    Потом мгновение чуть мы опытнее стали 
+                                    И от этого познанья 
+                                    Все те трудности природы 
+                                    Уничтожитм силой воли 
+                                    И познанием получим в бою
+                </span>
+        </div>
+    </div>
+
+    <!-- Титры -->
+    <div id="credits" class="credits">
+        <div class="credits-content">
+            <h1>Конец</h1>
+            <div class="credits-list">
+                <p>Режиссер: 💗💗💗Антоошка💗💗💗</p>
+                <p>Анимация: 💗💗💗Мои)💗💗💗</p>
+                <p>Диалоги: 💗💗💗Мои(сестра помогала💗)💗💗💗</p>
+                <p>Спецэффекты: 💗💗💗Мои)))💗💗💗</p>
+                <p>Извините пожалуйста!💗</p>
+            </div>
+            <div class="credits-buttons">
+                <button id="restartButton" class="restart-button">Начать заново</button>
+                <button id="payButton" class="pay-button">Выйти (300 рублей💗)</button>
+            </div>
+        </div>
+    </div>
+>
+
+    <script src="script.js"></script>
+</body>
+</html>
